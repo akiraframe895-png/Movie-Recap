@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recap Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-film text-red-500 text-2xl"></i>
+                <span class="text-xl font-bold tracking-wider bg-gradient-to-r from-red-500 to-amber-500 bg-clip-text text-transparent">MOVIE RECAP</span>
+            </div>
+            <div class="text-xs bg-red-500/10 text-red-400 border border-red-500/20 px-3 py-1 rounded-full">
+                <i class="fa-solid fa-bolt mr-1"></i> Gemini AI Active
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-4xl mx-auto px-4 py-8 w-full">
+        <!-- Hero Section -->
+        <div class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-extrabold mb-3">AI Movie Recap Generator</h1>
+            <p class="text-slate-400 text-sm md:text-base">ရုပ်ရှင်အမည် သို့မဟုတ် ဇာတ်လမ်းအကျဉ်းကို ထည့်သွင်းပါ၊ Gemini AI ဖြင့် စိတ်ဝင်စားစရာ ဇာတ်လမ်းသုံးသပ်ချက်ကို ဖန်တီးပေးပါမည်။</p>
+        </div>
+
+        <!-- Input Card -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl mb-8">
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-slate-300 mb-2">API Key (Gemini API)</label>
+                <input type="password" id="apiKey" placeholder="သင်၏ Gemini API Key ထည့်ပါ" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-red-500 transition">
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-slate-300 mb-2">ရုပ်ရှင်အမည် (သို့) ဇာတ်လမ်းအကြောင်းအရာ</label>
+                <textarea id="moviePrompt" rows="3" placeholder="ဥပမာ - Inception ရုပ်ရှင်အကြောင်းကို စိတ်ဝင်စားစရာ ဇာတ်လမ်းပြန်လည်သုံးသပ်ချက် ရေးပေးပါ" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-red-500 transition"></textarea>
+            </div>
+            <button onclick="generateRecap()" id="generateBtn" class="w-full bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-semibold py-3 rounded-xl transition flex items-center justify-center space-x-2 shadow-lg shadow-red-600/20">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Recap စတင်ဖန်တီးမည်</span>
+            </button>
+        </div>
+
+        <!-- Result Box -->
+        <div id="resultBox" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+            <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-800">
+                <h2 class="font-bold text-lg text-red-400"><i class="fa-solid fa-clapperboard mr-2"></i> ရလဒ်ဇာတ်လမ်းသုံးသပ်ချက်</h2>
+                <button onclick="copyResult()" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg transition flex items-center space-x-1">
+                    <i class="fa-solid fa-copy"></i>
+                    <span>Copy ကူးရန်</span>
+                </button>
+            </div>
+            <div id="recapOutput" class="text-slate-300 text-sm leading-relaxed whitespace-pre-wrap"></div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-4 text-center text-xs text-slate-500">
+        <p>&copy; 2026 Movie Recap Hub. Powered by Gemini AI & Vercel.</p>
+    </footer>
+
+    <!-- Script -->
+    <script>
+        async function generateRecap() {
+            const apiKey = document.getElementById('
